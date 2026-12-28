@@ -6,14 +6,14 @@ function Mentions() {
   }, []);
 
   const information = {
-    siteLink: " https://lemontecito.fr ",
-    companyName: " Le Montecito ",
-    ownerName: " Simon Giraudet ",
-    email: " lemontecito1011@gmail.com ",
-    phone: " 09 86 50 12 07 ",
-    address: " 6 All. Duquesne, 44000, Nantes.",
+    siteLink: " https://lgbtreunion.re ",
+    companyName: " Pilon Réunion ",
+    ownerName: " Pilon Réunion ",
+    email: " contact@pilon.re ",
+    phone: " contact@pilon.re ",
+    address: " 11 allée des Jaspes, 97400 St Denis",
     hostName: " 1and1 ",
-    hostAddress: " Test des addresses 44300 Host",
+    hostAddress: " --",
     hostPhone: " 01.02.03.04.05 ",
   };
 
@@ -617,7 +617,7 @@ function Mentions() {
         <a href={information.siteLink}>{information.siteLink}</a>
         est soumis au droit français. En dehors des cas où la loi ne le permet
         pas, il est fait attribution exclusive de juridiction aux tribunaux
-        compétents de Nantes
+        compétents de La Réunion.
       </p>
     </div>
   );
