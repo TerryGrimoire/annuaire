@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 
 /*
  *  ANNUAIRE DES ASSOCIATIONS : tout est dans ce fichier.
@@ -389,7 +389,7 @@ const COULEURS = ["#a8321f", "#9a4a00", "#1b6e4a", "#1c5f8c", "#33407a", "#6d1a8
 export const simple = (t = "") =>
   t.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "'").trim();
 
-const slug = (t) => simple(t).replace(/·/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const slug = (t) => simple(t).replace(/·/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Espaces insécables : « 13 h 30 », « Où ? »
 export const typo = (t = "") =>
@@ -399,8 +399,8 @@ export const typo = (t = "") =>
 export const lien = (url) => (/^https?:\/\//i.test(url) ? url : "");
 export const image = (url) => (/^(https?:\/\/|\/(?!\/))/i.test(url) ? url : "");
 
-const lignes = (t) => t.split("\n").map((l) => l.trim()).filter(Boolean);
-const virgules = (t) => t.split(/[,\n]/).map((l) => l.trim()).filter(Boolean);
+export const lignes = (t) => t.split("\n").map((l) => l.trim()).filter(Boolean);
+export const virgules = (t) => t.split(/[,\n]/).map((l) => l.trim()).filter(Boolean);
 export const paires = (t) =>
   lignes(t).map((l) => {
     const [titre, ...reste] = l.split("|");
@@ -412,7 +412,7 @@ const parmi = (choix, t) => {
 };
 
 // Lit un CSV : guillemets, virgules et retours à la ligne dans les cases compris
-function lireCsv(brut) {
+export function lireCsv(brut) {
   const texte = brut.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n");
   const tableau = [[""]];
   let cite = false;
@@ -612,15 +612,22 @@ function Tuile({ asso, grande }) {
 }
 
 function Annuaire() {
-  const { associations, permanences } = useAnnuaire();
+  const { associations, permanences, pret } = useAnnuaire();
   const [zone, setZone] = useState("");
   const [besoin, setBesoin] = useState("");
   const [saisie, setSaisie] = useState("");
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     document.title = "Associations | LGBT Réunion";
   }, []);
+
+  // « /associations#permanences » ouvre la page directement sur les permanences
+  const auxPermanences = useLocation().hash === "#permanences";
+  useEffect(() => {
+    const partie = auxPermanences && document.getElementById("permanences");
+    if (partie) partie.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [auxPermanences, auxPermanences && pret]);
 
   const mots = simple(saisie).split(/\s+/).filter(Boolean);
   const contient = (...textes) => {
@@ -702,7 +709,7 @@ function Annuaire() {
         )}
 
         {zonesAffichees.length > 0 && (
-          <section>
+          <section id="permanences">
             <h2>Les permanences près de chez vous</h2>
             <p className="an-conseil">Appelez avant de vous déplacer : un horaire peut changer.</p>
             {zonesAffichees.map((z) => (
@@ -741,9 +748,13 @@ function Fiche({ nom }) {
   const existe = (url) => url && !absentes.includes(url);
   const retirer = (url) => () => setAbsentes((liste) => [...liste, url]);
 
+  // « /associations/pilon#contact » ouvre la fiche directement sur les contacts
+  const auContact = useLocation().hash === "#contact";
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [nom]);
+    const contact = auContact && document.getElementById("contact");
+    if (contact) contact.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [nom, auContact, Boolean(asso), auContact && pret]);
   useEffect(() => {
     document.title = `${asso ? asso.nom : "Associations"} | LGBT Réunion`;
   }, [asso]);
@@ -792,7 +803,7 @@ function Fiche({ nom }) {
       )}
 
       <div className="an-corps">
-        <aside>
+        <aside id="contact">
           <h2>Contacter {asso.nom}</h2>
           {asso.adresse && <p><Adresse>{asso.adresse}</Adresse></p>}
           {asso.horaires && <p>{typo(asso.horaires)}</p>}
@@ -941,6 +952,7 @@ const css = `
 .an .an-corps section > p { max-width: 42rem; }
 .an .an-corps section > p + p { margin-top: 1rem; }
 .an .an-fiche aside, .an aside { display: grid; gap: .75rem; align-self: start; margin-bottom: 2rem; padding: 1.5rem; background-color: var(--doux); border-radius: var(--rayon); overflow-wrap: anywhere; }
+.an :is(aside, #permanences) { scroll-margin-top: 7.5rem; }
 .an aside h2 { font-size: 1.35rem; }
 .an aside h2:not(:first-child) { margin-top: 1rem; }
 .an .an-gros { font-size: 1.5rem; }

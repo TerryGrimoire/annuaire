@@ -16,10 +16,10 @@ import slide4 from "../assets/images/slide4.webp";
  *  À l’affiche              onglet « À l’affiche » : lien à coller ici
  *  Centres et associations  onglet « Associations » (Associations.jsx)
  *  Questions fréquentes     onglet « FAQ », colonne « Accueil » (Faq.jsx)
- *  Événements à venir       Google Agenda (Evenements.jsx)
+ *  Événements à venir       onglet « Événements » (Evenements.jsx)
  * ================================================================== */
 // Fichier > Partager > Publier sur le Web > choisir l’onglet > CSV
-const SHEET_AFFICHE = "";
+const SHEET_AFFICHE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTAz2NfVvaU2vvTJlbo-056LpVMv825Q2-rSWbdwfxhZ8hZPDJT47XGhz5gktQJlneccdz_anN4Lq3w/pub?gid=833195604&single=true&output=csv";
 
 const FORMULAIRE = ""; // lien du Google Form
 
@@ -29,11 +29,11 @@ const AFFICHE = [
     Publier: "oui",
     "Mise en avant": "1",
     Titre: "Le mois des visibilités",
-    Date: "Édition 2027",
+    Date: "De mi-mai à fin juin",
     Lieu: "Toute l’île",
-    Texte: "Marches, ateliers, spectacles et rencontres.",
-    Bouton: "Voir le programme complet",
-    Lien: "/evenements?recherche=mois des visibilités",
+    Texte: "Marches, balls, brunchs, tour de l’île et pique-nique arc-en-ciel.",
+    Bouton: "Découvrir le mois et son programme",
+    Lien: "/mois-des-visibilites",
     Photo: "/affiche/mois-des-visibilites.jpg",
   },
   {
@@ -42,7 +42,7 @@ const AFFICHE = [
     Titre: "Marche des visibilités de Saint-Denis",
     Date: "Week-end du 15 au 17 mai 2027",
     Bouton: "Tout savoir sur la marche",
-    Lien: "/evenements?recherche=marche saint-denis",
+    Lien: "/marche/saint-denis",
     Photo: "/affiche/marche-saint-denis.webp",
   },
   {
@@ -51,7 +51,7 @@ const AFFICHE = [
     Titre: "Marche des visibilités du Tampon",
     Date: "Date à venir",
     Bouton: "Tout savoir sur la marche",
-    Lien: "/evenements?recherche=marche tampon",
+    Lien: "/marche/tampon",
     Photo: "/affiche/marche-tampon.webp",
   },
 ];
@@ -169,7 +169,7 @@ export default function Home({ helmet }) {
       {agenda.etat !== "vide" && (
         <div className="zone">
           <h2>Les événements à venir</h2>
-          {agenda.etat === "exemple" && <p className="note">Ces rendez-vous sont des exemples. Reliez votre Google Agenda en haut de Evenements.jsx pour afficher les vôtres.</p>}
+          {agenda.etat === "exemple" && <p className="note">Ces rendez-vous sont des exemples. Collez le lien de l’onglet « Événements » en haut de Evenements.jsx pour afficher les vôtres.</p>}
           {agenda.etat === "chargement" && <p>Chargement de l’agenda…</p>}
           {agenda.etat === "erreur" && <p>L’agenda ne répond pas pour le moment. Réessayez dans quelques minutes.</p>}
           {agenda.etat === "pret" && !prochains.length && <p>Rien de prévu pour l’instant. Revenez bientôt.</p>}
@@ -185,6 +185,7 @@ export default function Home({ helmet }) {
                     <strong className="titre">{typo(e.titre)}</strong>
                     {quand(e)}
                     {e.lieu && <><br />{lieuAffiche(e)}</>}
+                    {e.association && <><br />Organisé par {e.association}</>}
                   </span>
                 </Link>
               </li>

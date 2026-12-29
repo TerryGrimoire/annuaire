@@ -5,6 +5,8 @@ import Home from "./pages/Home";
 import Faq from "./pages/Faq";
 import Associations from "./pages/Associations";
 import Evenements from "./pages/Evenements";
+import MoisDesVisibilites from "./pages/MoisDesVisibilites";
+import Marche from "./pages/Marche";
 import Mentions from "./pages/Mentions";
 
 import "./App.css";
@@ -23,6 +25,8 @@ function App() {
         <Route path="/Faq" element={<Faq helmet={helmet} />} />
         <Route path="/Associations/*" element={<Associations helmet={helmet} />} />
         <Route path="/Evenements" element={<Evenements />} />
+        <Route path="/mois-des-visibilites" element={<MoisDesVisibilites />} />
+        <Route path="/marche/:adresse" element={<Marche />} />
         <Route path="/Mentions" element={<Mentions />} />
       </Routes>
       <Footer />

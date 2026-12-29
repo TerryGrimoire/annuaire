@@ -8,7 +8,7 @@ import { depuisCode, Joindre, lien, paires, publiee, simple, useAnnuaire, useFeu
  *  Tant que le lien est vide, la page utilise les questions ci-dessous.
  *  Elles servent aussi de secours si Google ne répond pas.
  * ------------------------------------------------------------------ */
-const SHEET_FAQ = "";
+const SHEET_FAQ = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTAz2NfVvaU2vvTJlbo-056LpVMv825Q2-rSWbdwfxhZ8hZPDJT47XGhz5gktQJlneccdz_anN4Lq3w/pub?gid=1720602075&single=true&output=csv";
 
 // Questions affichées sur l’accueil. Dans le Google Sheets : colonne « Accueil », 1, 2, 3…
 const ACCUEIL = [
