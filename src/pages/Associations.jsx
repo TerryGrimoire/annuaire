@@ -367,7 +367,7 @@ const PERMANENCES = [
  * ================================================================== */
 const ZONES = ["Nord", "Est", "Sud", "Ouest"];
 
-const BESOINS = [
+export const BESOINS = [
   "Être écouté·e",
   "Me faire dépister",
   "Sortir et rencontrer",
@@ -377,25 +377,31 @@ const BESOINS = [
   "Démarches et emploi",
 ];
 
+// Adresses mail affichées tant que la colonne « Mail » du Google Sheets est vide
+const MAILS_SECOURS = {
+  "centre-lgbt-nord": "contact@pilon.re",
+  "la-kaz-masikrok": "lakazmasikrok@gmail.com",
+};
+
 // Couleurs données aux associations qui n’en ont pas choisi
 const COULEURS = ["#a8321f", "#9a4a00", "#1b6e4a", "#1c5f8c", "#33407a", "#6d1a86", "#b3195f"];
 
-const simple = (t = "") =>
+export const simple = (t = "") =>
   t.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "'").trim();
 
 const slug = (t) => simple(t).replace(/·/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Espaces insécables : « 13 h 30 », « Où ? »
-const typo = (t = "") =>
+export const typo = (t = "") =>
   t.replace(/ ([?!:;»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) h\b/g, "$1\u00a0h").replace(/h (\d\d)\b/g, "h\u00a0$1");
 
 // On n’accepte que de vrais liens web, ou les images du dossier public
-const lien = (url) => (/^https?:\/\//i.test(url) ? url : "");
-const image = (url) => (/^(https?:\/\/|\/(?!\/))/i.test(url) ? url : "");
+export const lien = (url) => (/^https?:\/\//i.test(url) ? url : "");
+export const image = (url) => (/^(https?:\/\/|\/(?!\/))/i.test(url) ? url : "");
 
 const lignes = (t) => t.split("\n").map((l) => l.trim()).filter(Boolean);
 const virgules = (t) => t.split(/[,\n]/).map((l) => l.trim()).filter(Boolean);
-const paires = (t) =>
+export const paires = (t) =>
   lignes(t).map((l) => {
     const [titre, ...reste] = l.split("|");
     return { titre: titre.trim(), detail: reste.join("|").trim() };
@@ -426,7 +432,7 @@ function lireCsv(brut) {
   return suite.map((l) => (titre) => (l[cles.indexOf(simple(titre))] || "").trim());
 }
 
-const publiee = (lire) => simple(lire("Publier")) === "oui";
+export const publiee = (lire) => simple(lire("Publier")) === "oui";
 
 // « lignesLues » : une fonction par ligne, qui donne le contenu d’une colonne
 function lireAssociations(lignesLues) {
@@ -451,7 +457,7 @@ function lireAssociations(lignesLues) {
       temps: paires(lire("Temps forts")),
       projets: lignes(lire("Projets")),
       tel: lire("Téléphone"),
-      mail: lire("Mail"),
+      mail: lire("Mail") || MAILS_SECOURS[slug(lire("Nom"))] || "",
       liens: ["Site", "Instagram", "Facebook", "YouTube", "TikTok"]
         .map((nom) => ({ nom: nom === "Site" ? "Site internet" : nom, url: lien(lire(nom)) }))
         .filter((l) => l.url),
@@ -490,11 +496,11 @@ async function telecharger(url, lecteur) {
   }
 }
 
-const depuisCode = (liste) => liste.map((ligne) => (titre) => ligne[titre] || "");
+export const depuisCode = (liste) => liste.map((ligne) => (titre) => ligne[titre] || "");
 const secours = { associations: lireAssociations(depuisCode(ASSOCIATIONS)), permanences: lirePermanences(depuisCode(PERMANENCES)) };
 let memoire = null; // évite de retélécharger à chaque page
 
-function useAnnuaire() {
+export function useAnnuaire() {
   const enLigne = Boolean(SHEET_ASSOCIATIONS || SHEET_PERMANENCES);
   const [annuaire, setAnnuaire] = useState(memoire || { ...secours, pret: !enLigne });
 
@@ -515,12 +521,40 @@ function useAnnuaire() {
   return annuaire;
 }
 
+// Pour les autres onglets du Google Sheets : « À l’affiche » (accueil) et « FAQ »
+const dejaLues = new Map();
+
+export function useFeuille(url, lecteur, enSecours) {
+  const [donnees, setDonnees] = useState(dejaLues.get(url) || enSecours);
+
+  useEffect(() => {
+    if (!url || dejaLues.has(url)) return undefined;
+    let actif = true;
+    telecharger(url, lecteur).then((lues) => {
+      if (!lues) return;
+      dejaLues.set(url, lues);
+      if (actif) setDonnees(lues);
+    });
+    return () => {
+      actif = false;
+    };
+  }, [url, lecteur]);
+
+  return donnees;
+}
+
 /* ================================================================== *
  *  4. PERMANENCES
  * ================================================================== */
 const carte = (lieu) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lieu}, La Réunion`)}`;
 
 const Tel = ({ numero }) => <a className="an-tel" href={`tel:${numero.replace(/[^\d+]/g, "")}`}>{numero}</a>;
+
+// Pied de page et FAQ : l’adresse mail, ou le téléphone s’il n’y en a pas
+export function Joindre({ asso }) {
+  if (asso.mail) return <a href={`mailto:${asso.mail}`}>{asso.mail}</a>;
+  return asso.tel ? <Tel numero={asso.tel} /> : null;
+}
 
 const Adresse = ({ children }) => <a href={carte(children)} target="_blank" rel="noreferrer">{children}</a>;
 
@@ -557,7 +591,7 @@ function Permanences({ liste, fiches = [], sansNom = false }) {
 const cleDeTri = (a) => a.nom.replace(/^(La|Le|Les) /, "");
 const ordre = (a, b) => cleDeTri(a).localeCompare(cleDeTri(b), "fr");
 // Colonne « Mise en avant » : 1, 2, 3… puis les fiches sans numéro, de A à Z
-const parImportance = (a, b) => (a.rang === b.rang ? ordre(a, b) : a.rang - b.rang);
+export const parImportance = (a, b) => (a.rang === b.rang ? ordre(a, b) : a.rang - b.rang);
 
 function Tuile({ asso, grande }) {
   const [absentes, setAbsentes] = useState([]); // images introuvables : on passe au logo, puis à l’initiale

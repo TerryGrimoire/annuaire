@@ -1,5 +1,24 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { depuisCode, Joindre, lien, paires, publiee, simple, useAnnuaire, useFeuille } from "./Associations";
+
+/* ------------------------------------------------------------------ *
+ *  VOTRE GOOGLE SHEETS, onglet « FAQ »
+ *  Fichier > Partager > Publier sur le Web > choisir l’onglet > CSV.
+ *  Tant que le lien est vide, la page utilise les questions ci-dessous.
+ *  Elles servent aussi de secours si Google ne répond pas.
+ * ------------------------------------------------------------------ */
+const SHEET_FAQ = "";
+
+// Questions affichées sur l’accueil. Dans le Google Sheets : colonne « Accueil », 1, 2, 3…
+const ACCUEIL = [
+  "Que veut dire LGBT, ou LGBTQIA+ ?",
+  "Je me pose des questions sur moi, à qui en parler ?",
+  "Mon enfant vient de me l’annoncer, comment réagir ?",
+  "Est-ce une maladie ?",
+  "Suis-je obligé·e de faire mon coming-out ?",
+  "Où me former à l’accueil des personnes LGBTQIA+ à La Réunion ?",
+];
 
 /* ------------------------------------------------------------------ *
  *  SOURCES
@@ -27,6 +46,7 @@ const SOURCES = {
   refuge: ["JeVeuxAider.gouv.fr", "https://www.jeveuxaider.gouv.fr/organisations/32327-fondation-le-refuge"],
   marche: ["Hans Lucas, marche 2026", "https://hanslucas.com/ovinot/photo/98899"],
   marcheSud: ["Hans Lucas, marche de Saint-Pierre", "https://hanslucas.com/ovinot/photo/67434"],
+  marcheTampon: ["974.live", "https://974.live/actualites/marche-visibilites-lgbtqia-tampon-premiere-juillet-2026"],
   marche2021: ["Outremers 360", "https://outremers360.com/bassin-indien-appli/une-premiere-marche-historique-des-visibilites-se-tiendra-ce-dimanche-a-la-reunion"],
 };
 
@@ -218,7 +238,7 @@ Mail : lakazmasikrok@gmail.com`, [13, 82], "adresse contact saint-pierre associa
 - Pilon : volley le mardi soir à Sainte-Clotilde, camping, randonnée, pêche
 - La Collective Kwir : randonnées, couchers de soleil à la plage, loisirs divers`, [65], "rencontre amis sortie loisirs sport activité seul isolé", [["Actions de Pilon", "https://pilon.re/Actions"], ["Collective Kwir", "https://www.instagram.com/la_collective_kwir/"]]],
       ["Y a-t-il une marche des fiertés à La Réunion ?", `Oui. Ici, on parle plutôt de marche des visibilités. La première a eu lieu à Saint-Denis en mai 2021, et la sixième le 17 mai 2026.
-Saint-Pierre a aussi accueilli sa marche, en clôture du mois des visibilités. Les prochaines dates sont sur la page Événements.`, ["marche", "marche2021", "marcheSud"], "pride gay pride marche des visibilités saint-denis saint-pierre date manifestation"],
+Le Sud a aussi la sienne. Elle a d’abord eu lieu à Saint-Pierre, puis au Tampon pour la première fois le 11 juillet 2026. Les prochaines dates sont sur la page Événements.`, ["marche", "marche2021", "marcheSud", "marcheTampon"], "pride gay pride marche des visibilités saint-denis saint-pierre tampon date manifestation"],
       ["Pourquoi dit-on « visibilités » et pas « fiertés » ?", "En 2021, les organisateurs de la première marche ont expliqué vouloir mettre la visibilité en premier et faire passer des messages. La fierté viendrait ensuite.", ["marche2021", "marche"], "pride marche nom fierté"],
       ["Quelles associations nationales peuvent m’aider ?", `Personnes trans : Fransgenre, OUTrans, Chrysalide.
 Jeunes trans et familles : TransParents, Nos Enfants Trans, Trajectoires Jeunes Trans.
@@ -735,9 +755,56 @@ Médecins : téléexpertise avec Dr Lilou Pedrazzoli, sur Omnidoc ou Doctolib. E
 const slug = (t) =>
   t.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f·+]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const THEMES = Object.entries(FAQ).flatMap(([partie, themes]) =>
-  Object.entries(themes).map(([titre, questions]) => ({ partie, titre, questions, id: slug(titre) }))
+// Sources dans le Google Sheets, une par ligne : « Guide p. 8, 13 » ou « Nom | https://… »
+function lireSources(texte) {
+  const pages = [];
+  const sites = [];
+  paires(texte).forEach(({ titre, detail }) => {
+    if (lien(detail)) sites.push([titre, detail]);
+    else pages.push(...(titre.match(/\d+/g) || []));
+  });
+  return { pages, sites };
+}
+
+function lireFaq(lignesLues) {
+  return lignesLues
+    .filter((lire) => publiee(lire) && lire("Question") && lire("Réponse"))
+    .map((lire) => ({
+      accueil: Number.parseInt(lire("Accueil"), 10) || 0,
+      partie: lire("Partie") || "Autres questions",
+      theme: lire("Thème") || "Autres questions",
+      question: lire("Question"),
+      reponse: lire("Réponse"),
+      sources: lireSources(lire("Sources")),
+      cles: lire("Mots-clés"),
+      liens: paires(lire("Liens")).filter((l) => lien(l.detail)).map((l) => [l.titre, l.detail]),
+    }));
+}
+
+// Les questions écrites dans ce fichier, avec les mêmes colonnes que le Google Sheets
+const lignesDuCode = Object.entries(FAQ).flatMap(([partie, themes]) =>
+  Object.entries(themes).flatMap(([theme, questions]) =>
+    questions.map(([question, reponse, sources, cles, liens = []]) => {
+      const pages = sources.filter((s) => typeof s === "number");
+      const sites = sources.filter((s) => typeof s !== "number").map((s) => SOURCES[s].join(" | "));
+      return {
+        Publier: "oui",
+        Accueil: String(ACCUEIL.indexOf(question) + 1 || ""),
+        Partie: partie,
+        Thème: theme,
+        Question: question,
+        Réponse: reponse,
+        Sources: [...(pages.length ? [`Guide p. ${pages.join(", ")}`] : []), ...sites].join("\n"),
+        "Mots-clés": cles,
+        Liens: liens.map((l) => l.join(" | ")).join("\n"),
+      };
+    })
+  )
 );
+const secours = lireFaq(depuisCode(lignesDuCode));
+
+// Les questions, sur cette page comme sur l’accueil
+export const useQuestions = () => useFeuille(SHEET_FAQ, lireFaq, secours);
 
 const VIDES = new Set(
   "je tu il elle on nous vous ils elles le la les un une des de du au aux et ou en est ce cet cette ces que quoi qui quel quelle quels quelles comment pourquoi pour par mon ma mes ton ta tes son sa ses me se si dans sur avec sans peut peux puis faut fait faire suis ai as dois doit etre avoir plus pas ne ca cela veut dire".split(" ")
@@ -768,25 +835,33 @@ function ressemblance(a, b) {
   return 0;
 }
 
-const INDEX = THEMES.flatMap((theme) =>
-  theme.questions.map((item) => ({
-    item,
-    theme,
-    zones: [[mots(item[0]), 4], [mots(item[3] || ""), 3], [mots(theme.titre), 2], [mots(item[1]), 1]],
-  }))
-);
+// Range les questions par thème, dans l’ordre du tableau, et prépare la recherche
+function ranger(questions) {
+  const themes = new Map();
+  questions.forEach((item) => {
+    const id = slug(item.theme) || "questions";
+    if (!themes.has(id)) themes.set(id, { id, titre: item.theme, partie: item.partie, questions: [] });
+    themes.get(id).questions.push(item);
+  });
+  const liste = [...themes.values()];
+  return {
+    parties: [...new Set(liste.map((t) => t.partie))],
+    themes: liste,
+    index: questions.map((item) => ({ item, zones: [[mots(item.question), 4], [mots(item.cles), 3], [mots(item.theme), 2], [mots(item.reponse), 1]] })),
+  };
+}
 
-function chercher(saisie) {
+function chercher(saisie, index) {
   const demandes = [...new Set(mots(saisie))];
   const notes = demandes.map((d) =>
-    INDEX.map(({ zones }) => {
+    index.map(({ zones }) => {
       const points = zones.map(([liste, poids]) => poids * Math.max(0, ...liste.map((m) => ressemblance(m, d))));
       return Math.max(...points) + 0.3 * points.reduce((a, b) => a + b, 0);
     })
   );
   // Un mot rare (« orchidectomie ») compte plus qu’un mot présent partout (« trans »)
-  const rarete = notes.map((liste) => Math.log(1 + INDEX.length / (1 + liste.filter((n) => n > 0).length)));
-  return INDEX.map((entree, i) => ({ ...entree, score: notes.reduce((total, liste, j) => total + liste[i] * rarete[j], 0) }))
+  const rarete = notes.map((liste) => Math.log(1 + index.length / (1 + liste.filter((n) => n > 0).length)));
+  return index.map((entree, i) => ({ ...entree, score: notes.reduce((total, liste, j) => total + liste[i] * rarete[j], 0) }))
     .filter((e) => e.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 8);
@@ -798,7 +873,7 @@ function chercher(saisie) {
 // Espaces insécables avant ? ! : ; » et après «
 const typo = (t) => t.replace(/ ([?!:;»%€])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
-function Reponse({ texte }) {
+export function Reponse({ texte }) {
   const blocs = [];
   texte.split("\n").forEach((ligne) => {
     const puce = ligne.match(/^- (.*)/);
@@ -815,18 +890,18 @@ function Reponse({ texte }) {
 }
 
 function Source({ sources }) {
-  const pages = sources.filter((s) => typeof s === "number");
-  const autres = sources.filter((s) => typeof s !== "number");
+  const { pages, sites } = sources;
+  if (!pages.length && !sites.length) return null;
   return (
     <small>
       Source :{" "}
       {pages.length > 0 && (
         <a href={GUIDE} target="_blank" rel="noreferrer">Guide de transition à La Réunion, p. {pages.join(", ")}</a>
       )}
-      {autres.map((cle, i) => (
-        <React.Fragment key={cle}>
+      {sites.map(([nom, url], i) => (
+        <React.Fragment key={url}>
           {(i > 0 || pages.length > 0) && " ; "}
-          <a href={SOURCES[cle][1]} target="_blank" rel="noreferrer">{SOURCES[cle][0]}</a>
+          <a href={url} target="_blank" rel="noreferrer">{nom}</a>
         </React.Fragment>
       ))}
     </small>
@@ -834,7 +909,7 @@ function Source({ sources }) {
 }
 
 function Question({ item, theme }) {
-  const [question, reponse, sources, , liens] = item;
+  const { question, reponse, sources, liens } = item;
   return (
     <details>
       <summary>
@@ -843,7 +918,7 @@ function Question({ item, theme }) {
       </summary>
       <div className="faq-reponse">
         <Reponse texte={reponse} />
-        {liens && (
+        {liens.length > 0 && (
           <ul className="faq-liens">
             {liens.map(([nom, url]) => (
               <li key={url}><a href={url} target="_blank" rel="noreferrer">{nom}</a></li>
@@ -856,7 +931,32 @@ function Question({ item, theme }) {
   );
 }
 
+// Sous les résultats d’une recherche. Les centres viennent du Google Sheets de l’annuaire.
+function PasDeReponse() {
+  const { associations } = useAnnuaire();
+  const centres = associations.filter((a) => simple(a.type) === "centre");
+  return (
+    <aside className="faq-aide">
+      <h2>{typo("Pas de réponse à votre question ?")}</h2>
+      <p>N’hésitez pas à contacter une association qui pourrait y répondre.</p>
+      {centres.length > 0 && (
+        <ul>
+          {centres.map((c) => (
+            <li key={c.slug}>
+              <Link to={`/associations/${c.slug}`}>{c.nom}</Link>
+              <Joindre asso={c} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link className="faq-bouton" to="/associations">Trouver une association</Link>
+    </aside>
+  );
+}
+
 export default function Faq() {
+  const questions = useQuestions();
+  const { parties, themes, index } = useMemo(() => ranger(questions), [questions]);
   const [saisie, setSaisie] = useState("");
   const { hash } = useLocation();
   const navigate = useNavigate();
@@ -864,10 +964,10 @@ export default function Faq() {
   const premier = useRef(true);
 
   // Chaque thème a son adresse : /faq#coming-out, /faq#mineures-trans…
-  const position = Math.max(0, THEMES.findIndex((t) => t.id === hash.slice(1)));
-  const theme = THEMES[position];
-  const suivant = THEMES[position + 1];
-  const resultats = useMemo(() => chercher(saisie), [saisie]);
+  const position = Math.max(0, themes.findIndex((t) => t.id === hash.slice(1)));
+  const theme = themes[position];
+  const suivant = themes[position + 1];
+  const resultats = useMemo(() => chercher(saisie, index), [saisie, index]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -879,7 +979,7 @@ export default function Faq() {
       premier.current = false;
       return;
     }
-    if (titreRef.current) {
+    if (hash && titreRef.current) {
       titreRef.current.focus({ preventScroll: true });
       titreRef.current.scrollIntoView({ block: "start" });
     }
@@ -895,7 +995,7 @@ export default function Faq() {
       <style>{css}</style>
       <h1>Vos questions</h1>
       <div className="arc" />
-      <p className="faq-intro">Les bases, le coming-out, la famille, les droits, la transition : {INDEX.length} réponses, avec leurs sources.</p>
+      <p className="faq-intro">Les bases, le coming-out, la famille, les droits, la transition : {questions.length} réponses, avec leurs sources.</p>
 
       <p className="faq-urgence">
         <strong>Besoin d’aide maintenant ?</strong> Idées suicidaires : <a href="tel:3114">3114</a>. Danger : <a href="tel:17">17</a> ou <a href="tel:112">112</a>. Enfant en danger : <a href="tel:119">119</a>.
@@ -907,17 +1007,18 @@ export default function Faq() {
       {saisie.trim() ? (
         <section aria-live="polite">
           <h2>Questions les plus proches</h2>
-          {resultats.map(({ item, theme: t }) => <Question key={t.id + item[0]} item={item} theme={t.titre} />)}
-          {!resultats.length && <p>Aucune question proche. Essayez d’autres mots, ou contactez un Centre LGBTQIA+.</p>}
+          {resultats.map(({ item }) => <Question key={item.theme + item.question} item={item} theme={item.theme} />)}
+          {!resultats.length && <p>Aucune question proche. Essayez avec d’autres mots.</p>}
+          <PasDeReponse />
         </section>
       ) : (
         <div className="faq-corps">
           <nav aria-label="Thèmes de la FAQ">
-            {Object.keys(FAQ).map((partie) => (
+            {parties.map((partie) => (
               <div key={partie}>
                 <h2>{typo(partie)}</h2>
                 <ul>
-                  {THEMES.filter((t) => t.partie === partie).map((t) => (
+                  {themes.filter((t) => t.partie === partie).map((t) => (
                     <li key={t.id}>
                       <button type="button" aria-current={t.id === theme.id ? "true" : undefined} onClick={() => ouvrir(t.id)}>{typo(t.titre)}</button>
                     </li>
@@ -930,9 +1031,9 @@ export default function Faq() {
           <div className="faq-choix">
             <label htmlFor="theme">Choisissez un thème</label>
             <select id="theme" value={theme.id} onChange={(e) => ouvrir(e.target.value)}>
-              {Object.keys(FAQ).map((partie) => (
+              {parties.map((partie) => (
                 <optgroup key={partie} label={partie}>
-                  {THEMES.filter((t) => t.partie === partie).map((t) => <option key={t.id} value={t.id}>{t.titre}</option>)}
+                  {themes.filter((t) => t.partie === partie).map((t) => <option key={t.id} value={t.id}>{t.titre}</option>)}
                 </optgroup>
               ))}
             </select>
@@ -940,7 +1041,7 @@ export default function Faq() {
 
           <section>
             <h2 ref={titreRef} tabIndex={-1}>{typo(theme.titre)}</h2>
-            {theme.questions.map((item) => <Question key={theme.id + item[0]} item={item} />)}
+            {theme.questions.map((item) => <Question key={theme.id + item.question} item={item} />)}
             {suivant && (
               <button type="button" className="faq-suivant" onClick={() => ouvrir(suivant.id)}>Thème suivant : {typo(suivant.titre)}</button>
             )}
@@ -992,6 +1093,15 @@ const css = `
 .faq button { width: auto; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: none; border-radius: 0; }
 .faq .faq-suivant { margin-top: 2rem; padding: 1rem 1.25rem; background: #111; color: #fff; font-weight: 500; }
 .faq .faq-suivant:hover { background: #333; }
+.faq .faq-aide { margin-top: 2.5rem; padding: clamp(1.25rem, 4vw, 2rem); background: #24113f; color: #fff; }
+.faq .faq-aide h2 { margin: 0 0 .5rem; font-size: 1.5rem; line-height: 1.2; }
+.faq .faq-aide a { color: #fff; overflow-wrap: anywhere; }
+.faq .faq-aide ul { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 1.25rem 0 0; padding: 0; }
+.faq .faq-aide li { display: grid; gap: .25rem; margin: 0; list-style: none; }
+.faq .faq-aide li a:first-child { font-weight: 800; }
+.faq .faq-aide .faq-bouton { display: inline-block; margin-top: 1.5rem; padding: .85rem 1.25rem; background: #fff; color: #24113f; font-weight: 800; text-decoration: none; }
+.faq .faq-aide .faq-bouton:hover { text-decoration: underline; }
+.faq .faq-aide a:focus-visible { outline-color: #ffd500; }
 .faq .note { margin-top: 4rem; max-width: 40rem; color: #555; }
 
 @media (min-width: 56rem) {

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 /* ================================================================== *
  *  1. VOTRE GOOGLE AGENDA
@@ -15,6 +16,9 @@ import React, { useEffect, useState } from "react";
  *    Zone : Nord            (sinon devinée d’après la commune du lieu)
  *    Lien : https://…       (inscription, billetterie, page Facebook)
  *    À la une : oui         (grand format en haut de la page)
+ *
+ *  L’accueil utilise le même agenda. Ses liens ouvrent cette page avec
+ *  une recherche : /evenements?recherche=marche tampon
  * ================================================================== */
 const AGENDAS = [];
 const CLE_API = "";
@@ -125,7 +129,7 @@ async function lireAgenda(id) {
 }
 
 // D’un rendez-vous répété, on ne garde que la prochaine date et son rythme
-function trier(tous) {
+export function trier(tous) {
   const series = new Map();
   const uniques = [];
   [...tous].sort((a, b) => a.debut - b.debut).forEach((e) => {
@@ -137,10 +141,16 @@ function trier(tous) {
   return { uniques, reguliers };
 }
 
+// Tous les mots cherchés doivent se trouver dans l’événement. « St-Denis » vaut « Saint-Denis ».
+function correspond(e, recherche) {
+  const texte = tirets([e.titre, e.lieu, e.texte, e.association, e.zone].join(" "));
+  return tirets(recherche).split("-").every((mot) => texte.includes(mot));
+}
+
 /* ================================================================== *
  *  3. DATES EN FRANÇAIS, À L’HEURE DE LA RÉUNION
  * ================================================================== */
-const format = (date, options) => new Intl.DateTimeFormat("fr-FR", { timeZone: FUSEAU, ...options }).format(date);
+export const format = (date, options) => new Intl.DateTimeFormat("fr-FR", { timeZone: FUSEAU, ...options }).format(date);
 const majuscule = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const cleJour = (d) => format(d, { year: "numeric", month: "2-digit", day: "2-digit" });
 const heure = (d) => format(d, { hour: "numeric", minute: "2-digit" }).replace(/^0/, "").replace(":", "\u00a0h\u00a0").replace(/\u00a000$/, "");
@@ -150,7 +160,7 @@ const moisAnnee = (d) => majuscule(format(d, { month: "long", year: "numeric" })
 // Une soirée qui finit après minuit reste sur une seule date
 const plusieursJours = (e) => cleJour(e.debut) !== cleJour(e.fin) && (e.journee || e.fin - e.debut > 12 * 60 * 60 * 1000);
 
-function quand(e) {
+export function quand(e) {
   if (plusieursJours(e)) return `Du ${jour(e.debut)} au ${jour(e.fin)}`;
   if (e.journee) return majuscule(jour(e.debut));
   return `${majuscule(jour(e.debut))}, de ${heure(e.debut)} à ${heure(e.fin)}`;
@@ -187,17 +197,52 @@ function exemples() {
     return { start: { dateTime: d.toISOString() }, end: { dateTime: new Date(d.getTime() + duree * 3600000).toISOString() } };
   };
   return [
-    { id: "x1", summary: "Exemple : grande marche", ...dans(12, 14, 4), location: "Barachois, Saint-Denis", description: "Texte d’exemple. La ligne « À la une » met cet événement en grand.<br>Association : Nom de l’association<br>À la une : oui<br>Photo : /associations/pilon.jpg" },
+    { id: "x1", summary: "Exemple : marche des visibilités", ...dans(12, 14, 4), location: "Barachois, Saint-Denis", description: "Texte d’exemple. La ligne « À la une » met cet événement en grand. Il fait partie du mois des visibilités.<br>Association : Nom de l’association<br>À la une : oui<br>Photo : /associations/pilon.jpg" },
     { id: "x2", summary: "Exemple : atelier cuisine", ...dans(5, 10, 3), location: "11 allée des Jaspes, Saint-Denis", description: "Texte d’exemple.<br>Association : Nom de l’association<br>Lien : https://exemple.re" },
     { id: "x3", summary: "Exemple : pique-nique", ...dans(26, 11, 5), location: "Front de mer, Le Port", description: "" },
     { id: "x4", summary: "Exemple : groupe de parole", ...dans(40, 18, 2), location: "Terre-Sainte, Saint-Pierre", description: "Texte d’exemple." },
+    { id: "x7", summary: "Exemple : marche des visibilités du Sud", ...dans(47, 14, 4), location: "Le Tampon", description: "Texte d’exemple. Il fait partie du mois des visibilités." },
     { id: "x5", recurringEventId: "s1", summary: "Exemple : sport en équipe", ...dans(3, 18, 2), location: "Saint-Denis", description: "Association : Nom de l’association" },
     { id: "x6", recurringEventId: "s1", summary: "Exemple : sport en équipe", ...dans(10, 18, 2), location: "Saint-Denis", description: "" },
   ].map((e) => ({ ...preparer(e), photo: e.id === "x1" ? "/associations/pilon.jpg" : "" }));
 }
 
 /* ================================================================== *
- *  6. AFFICHAGE
+ *  6. L’AGENDA, partagé avec l’accueil
+ * ================================================================== */
+const RELIE = AGENDAS.length > 0 && Boolean(CLE_API);
+let memoire = null; // évite de redemander l’agenda à chaque page
+
+function depart() {
+  if (memoire) return memoire;
+  if (RELIE) return { etat: "chargement", evenements: [] };
+  return import.meta.env.DEV ? { etat: "exemple", evenements: exemples() } : { etat: "vide", evenements: [] };
+}
+
+// etat : chargement, pret, erreur, vide (agenda pas encore relié) ou exemple
+export function useAgenda() {
+  const [agenda, setAgenda] = useState(depart);
+
+  useEffect(() => {
+    if (!RELIE || memoire) return undefined;
+    let actif = true;
+    Promise.allSettled(AGENDAS.map(lireAgenda)).then((resultats) => {
+      resultats.filter((r) => r.reason).forEach((r) => console.error(r.reason.message)); // visible avec F12
+      const enPanne = resultats.every((r) => r.reason);
+      const lu = { etat: enPanne ? "erreur" : "pret", evenements: resultats.flatMap((r) => r.value || []) };
+      if (!enPanne) memoire = lu;
+      if (actif) setAgenda(lu);
+    });
+    return () => {
+      actif = false;
+    };
+  }, []);
+
+  return agenda;
+}
+
+/* ================================================================== *
+ *  7. AFFICHAGE
  * ================================================================== */
 // Retire les liens écrits en toutes lettres et les rend cliquables
 function Texte({ children }) {
@@ -220,7 +265,7 @@ function Actions({ e }) {
   );
 }
 
-const lieuAffiche = (e) => (lienWeb(e.lieu) ? "En ligne" : e.lieu);
+export const lieuAffiche = (e) => (lienWeb(e.lieu) ? "En ligne" : e.lieu);
 
 function Une({ e }) {
   const [photo, setPhoto] = useState(e.photo);
@@ -260,36 +305,18 @@ function Evenement({ e }) {
 }
 
 export default function Evenements() {
-  const [etat, setEtat] = useState("chargement"); // chargement, pret, erreur, vide, exemple
-  const [evenements, setEvenements] = useState([]);
+  const { etat, evenements } = useAgenda();
   const [zone, setZone] = useState("");
+  const [adresse, setAdresse] = useSearchParams();
+  const recherche = adresse.get("recherche") || "";
+  const chercher = (mots) => setAdresse(mots ? { recherche: mots } : {}, { replace: true });
 
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title = "Événements | LGBT Réunion";
-
-    if (!AGENDAS.length || !CLE_API) {
-      if (import.meta.env.DEV) {
-        setEvenements(exemples());
-        setEtat("exemple");
-      } else setEtat("vide");
-      return undefined;
-    }
-
-    let actif = true;
-    Promise.allSettled(AGENDAS.map(lireAgenda)).then((resultats) => {
-      if (!actif) return;
-      resultats.filter((r) => r.reason).forEach((r) => console.error(r.reason.message)); // visible avec F12
-      const lus = resultats.filter((r) => r.status === "fulfilled").flatMap((r) => r.value);
-      setEvenements(lus);
-      setEtat(resultats.every((r) => r.reason) ? "erreur" : "pret");
-    });
-    return () => {
-      actif = false;
-    };
   }, []);
 
-  const { uniques, reguliers } = trier(evenements.filter((e) => !zone || e.zone === zone));
+  const { uniques, reguliers } = trier(evenements.filter((e) => (!zone || e.zone === zone) && correspond(e, recherche)));
   const unes = uniques.filter((e) => e.alaune);
   const mois = uniques.filter((e) => !e.alaune).reduce((groupes, e) => {
     const nom = moisAnnee(e.debut);
@@ -308,12 +335,18 @@ export default function Evenements() {
         <p className="ev-intro">Marches, ateliers, sorties et rendez-vous de toute l’île.</p>
         {etat === "exemple" && <p className="ev-note">Ces événements sont des exemples. Reliez votre Google Agenda en haut de Evenements.jsx pour afficher les vôtres.</p>}
         {charge && (
-          <fieldset>
-            <legend>Où ?</legend>
-            {["", ...ZONES].map((z) => (
-              <button key={z} type="button" aria-pressed={zone === z} onClick={() => setZone(z)}>{z || "Toute l’île"}</button>
-            ))}
-          </fieldset>
+          <div className="ev-filtres">
+            <fieldset>
+              <legend>Où ?</legend>
+              {["", ...ZONES].map((z) => (
+                <button key={z} type="button" aria-pressed={zone === z} onClick={() => setZone(z)}>{z || "Toute l’île"}</button>
+              ))}
+            </fieldset>
+            <label>
+              Chercher un événement
+              <input type="search" value={recherche} onChange={(e) => chercher(e.target.value)} autoComplete="off" />
+            </label>
+          </div>
         )}
       </header>
 
@@ -322,7 +355,10 @@ export default function Evenements() {
         {etat === "vide" && <p className="ev-message">L’agenda arrive bientôt.</p>}
         {etat === "erreur" && <p className="ev-message">L’agenda ne répond pas pour le moment. Réessayez dans quelques minutes.</p>}
         {charge && !uniques.length && !reguliers.length && (
-          <p className="ev-message">{zone ? "Rien de prévu dans cette zone pour l’instant. Regardez dans toute l’île." : "Rien de prévu pour l’instant. Revenez bientôt."}</p>
+          <div className="ev-message">
+            <p>{zone || recherche ? "Rien ne correspond dans l’agenda pour l’instant." : "Rien de prévu pour l’instant. Revenez bientôt."}</p>
+            {(zone || recherche) && <button type="button" onClick={() => { setZone(""); chercher(""); }}>Voir tout l’agenda</button>}
+          </div>
         )}
 
         {unes.length > 0 && <section className="ev-unes">{unes.map((e) => <Une key={e.id} e={e} />)}</section>}
@@ -378,13 +414,17 @@ const css = `
 .ev a { color: inherit; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .ev a:hover { text-decoration-thickness: 2px; }
 .ev img { display: block; max-width: 100%; }
-.ev :is(a, button):focus-visible { outline: 3px solid #004dff; outline-offset: 3px; }
+.ev :is(a, button, input):focus-visible { outline: 3px solid #004dff; outline-offset: 3px; }
 .ev .ev-message { margin-top: 3rem; font-size: 1.3rem; }
+.ev .ev-message button { margin-top: 1rem; font-size: 1.0625rem; }
 
-.ev fieldset { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; margin-top: 2rem; }
+.ev .ev-filtres { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 2.5rem; margin-top: 2rem; }
+.ev fieldset { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; }
 .ev legend { padding: 0; margin-bottom: .5rem; font-weight: 700; }
-.ev fieldset button { width: auto; min-height: 3rem; padding: .4rem 1.1rem; font: inherit; font-weight: 500; color: var(--encre); background-color: #fff; border: 1px solid #b9aeb4; border-radius: 99rem; box-shadow: none; cursor: pointer; }
-.ev fieldset button:hover { border-color: var(--encre); }
+.ev label { flex: 1 1 16rem; max-width: 26rem; font-weight: 700; }
+.ev input { display: block; width: 100%; min-height: 3rem; margin-top: .5rem; padding: .4rem 1rem; font: inherit; font-weight: 400; color: var(--encre); background-color: #fff; border: 1px solid #8c8087; border-radius: .75rem; }
+.ev :is(fieldset, .ev-message) button { width: auto; min-height: 3rem; padding: .4rem 1.1rem; font: inherit; font-weight: 500; color: var(--encre); background-color: #fff; border: 1px solid #b9aeb4; border-radius: 99rem; box-shadow: none; cursor: pointer; }
+.ev :is(fieldset, .ev-message) button:hover { border-color: var(--encre); }
 .ev fieldset button[aria-pressed="true"] { color: #fff; background-color: var(--encre); border-color: var(--encre); }
 
 .ev .ev-quand { font-weight: 700; }

@@ -5,7 +5,6 @@ import Home from "./pages/Home";
 import Faq from "./pages/Faq";
 import Associations from "./pages/Associations";
 import Evenements from "./pages/Evenements";
-import Contact from "./pages/Contact";
 import Mentions from "./pages/Mentions";
 
 import "./App.css";
@@ -14,7 +13,7 @@ function App() {
   const helmet = {
     title: "LGBT Réunion",
     href: "https://lgtbreunion.re",
-    description: "Change description",
+    description: "Toutes les informations et actualités pour la communauté LGBT de La Réunion.",
   };
   return (
     <BrowserRouter>
@@ -24,7 +23,6 @@ function App() {
         <Route path="/Faq" element={<Faq helmet={helmet} />} />
         <Route path="/Associations/*" element={<Associations helmet={helmet} />} />
         <Route path="/Evenements" element={<Evenements />} />
-        <Route path="/Contact" element={<Contact helmet={helmet} />} />
         <Route path="/Mentions" element={<Mentions />} />
       </Routes>
       <Footer />
