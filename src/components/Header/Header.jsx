@@ -4,7 +4,7 @@ import logo from '../../assets/images/logo.png';
 
 const pages = [
   ["/", "Accueil"],
-  ["/Associations", "Associations"],
+  ["/associations", "Associations"],
   ["/evenements", "Événements"],
   ["/faq", "FAQ"],
 ];
@@ -21,7 +21,7 @@ export default function Header() {
       </button>
       <nav className={ouvert ? "entete-nav ouvert" : "entete-nav"}>
         {pages.map(([lien, nom]) => (
-          <NavLink key={lien} to={lien} end onClick={() => setOuvert(false)}>
+          <NavLink key={lien} to={lien} end={lien === "/"} onClick={() => setOuvert(false)}>
             {nom}
           </NavLink>
         ))}

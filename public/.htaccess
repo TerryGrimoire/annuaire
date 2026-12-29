@@ -1,0 +1,16 @@
+# Fichier lu par l'hebergeur (Hostinger). Il doit rester a la racine du site, a cote de index.html.
+
+# Une adresse sans fichier (/associations/une-nouvelle-asso) ouvre quand meme le site
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{2,5}$
+RewriteRule ^ /404.html [L]
+</IfModule>
+
+# L'adresse provisoire ne doit pas apparaitre dans Google
+<IfModule mod_headers.c>
+SetEnvIf Host "grimoire\.re$" PROVISOIRE
+Header set X-Robots-Tag "noindex" env=PROVISOIRE
+</IfModule>

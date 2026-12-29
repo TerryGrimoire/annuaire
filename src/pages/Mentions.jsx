@@ -96,7 +96,7 @@ export default function Mentions() {
               </dd>
               <dt>Prestations et services</dt>
               <dd>
-                lgbtreunion.re met à disposition des Clients des informations et actualités pour la communauté LGBT de La
+                lgbtreunion.com met à disposition des Clients des informations et actualités pour la communauté LGBT de La
                 Réunion.
               </dd>
               <dt>Contenu</dt>
@@ -106,7 +106,7 @@ export default function Mentions() {
               <dt>Informations clients</dt>
               <dd>
                 Ci-après dénommées « Informations », elles correspondent à l’ensemble des données personnelles susceptibles
-                d’être détenues par lgbtreunion.re pour la gestion de votre compte, la gestion de la relation client et à
+                d’être détenues par lgbtreunion.com pour la gestion de votre compte, la gestion de la relation client et à
                 des fins d’analyses et de statistiques.
               </dd>
               <dt>Utilisateur</dt>
@@ -132,16 +132,16 @@ export default function Mentions() {
               exploiter pour son propre compte tout ou partie des éléments ou travaux du Site.
             </p>
             <p>
-              L’utilisation du site lgbtreunion.re implique l’acceptation pleine et entière des conditions générales
+              L’utilisation du site lgbtreunion.com implique l’acceptation pleine et entière des conditions générales
               d’utilisation ci-après décrites. Ces conditions d’utilisation sont susceptibles d’être modifiées ou
-              complétées à tout moment, les utilisateurs du site lgbtreunion.re sont donc invités à les consulter de
+              complétées à tout moment, les utilisateurs du site lgbtreunion.com sont donc invités à les consulter de
               manière régulière.
             </p>
             <p>
               Ce site internet est normalement accessible à tout moment aux utilisateurs. Une interruption pour raison de
-              maintenance technique peut être toutefois décidée par lgbtreunion.re, qui s’efforcera alors de communiquer
-              préalablement aux utilisateurs les dates et heures de l’intervention. Le site web lgbtreunion.re est mis à
-              jour régulièrement par lgbtreunion.re responsable. De la même façon, les mentions légales peuvent être
+              maintenance technique peut être toutefois décidée par lgbtreunion.com, qui s’efforcera alors de communiquer
+              préalablement aux utilisateurs les dates et heures de l’intervention. Le site web lgbtreunion.com est mis à
+              jour régulièrement par lgbtreunion.com responsable. De la même façon, les mentions légales peuvent être
               modifiées à tout moment : elles s’imposent néanmoins à l’utilisateur qui est invité à s’y référer le plus
               souvent possible afin d’en prendre connaissance.
             </p>
@@ -150,15 +150,15 @@ export default function Mentions() {
           <section id="services-fournis">
             <h2>Description des services fournis</h2>
             <p>
-              Le site internet lgbtreunion.re a pour objet de fournir une information concernant l’ensemble des activités
-              de la société. lgbtreunion.re s’efforce de fournir sur le site lgbtreunion.re des informations aussi
+              Le site internet lgbtreunion.com a pour objet de fournir une information concernant l’ensemble des activités
+              de la société. lgbtreunion.com s’efforce de fournir sur le site lgbtreunion.com des informations aussi
               précises que possible. Toutefois, il ne pourra être tenu responsable des oublis, des inexactitudes et des
               carences dans la mise à jour, qu’elles soient de son fait ou du fait des tiers partenaires qui lui
               fournissent ces informations.
             </p>
             <p>
-              Toutes les informations indiquées sur le site lgbtreunion.re sont données à titre indicatif, et sont
-              susceptibles d’évoluer. Par ailleurs, les renseignements figurant sur le site lgbtreunion.re ne sont pas
+              Toutes les informations indiquées sur le site lgbtreunion.com sont données à titre indicatif, et sont
+              susceptibles d’évoluer. Par ailleurs, les renseignements figurant sur le site lgbtreunion.com ne sont pas
               exhaustifs. Ils sont donnés sous réserve de modifications ayant été apportées depuis leur mise en ligne.
             </p>
           </section>
@@ -169,7 +169,7 @@ export default function Mentions() {
               Le site utilise la technologie JavaScript. Le site Internet ne pourra être tenu responsable de dommages
               matériels liés à l’utilisation du site. De plus, l’utilisateur du site s’engage à accéder au site en
               utilisant un matériel récent, ne contenant pas de virus et avec un navigateur de dernière génération mis à
-              jour. Le site lgbtreunion.re est hébergé chez un prestataire sur le territoire de l’Union Européenne
+              jour. Le site lgbtreunion.com est hébergé chez un prestataire sur le territoire de l’Union Européenne
               conformément aux dispositions du Règlement Général sur la Protection des Données (RGPD : n° 2016-679)
             </p>
             <p>
@@ -180,7 +180,7 @@ export default function Mentions() {
               les Prestations et Services génèrent un trafic réputé anormal.
             </p>
             <p>
-              lgbtreunion.re et l’hébergeur ne pourront être tenus responsables en cas de dysfonctionnement du réseau
+              lgbtreunion.com et l’hébergeur ne pourront être tenus responsables en cas de dysfonctionnement du réseau
               Internet, des lignes téléphoniques ou du matériel informatique et de téléphonie lié notamment à
               l’encombrement du réseau empêchant l’accès au serveur.
             </p>
@@ -189,11 +189,11 @@ export default function Mentions() {
           <section id="propriete-intellectuelle">
             <h2>Propriété intellectuelle et contrefaçons</h2>
             <p>
-              lgbtreunion.re est propriétaire des droits de propriété intellectuelle et détient les droits d’usage sur
+              lgbtreunion.com est propriétaire des droits de propriété intellectuelle et détient les droits d’usage sur
               tous les éléments accessibles sur le site internet, notamment les textes, images, graphismes, logos, vidéos,
               icônes et sons. Toute reproduction, représentation, modification, publication, adaptation de tout ou partie
               des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite
-              préalable de : lgbtreunion.re.
+              préalable de : lgbtreunion.com.
             </p>
             <p>
               Toute exploitation non autorisée du site ou de l’un quelconque des éléments qu’il contient sera considérée
@@ -205,18 +205,18 @@ export default function Mentions() {
           <section id="responsabilite">
             <h2>Limitations de responsabilité</h2>
             <p>
-              lgbtreunion.re agit en tant qu’éditeur du site. lgbtreunion.re est responsable de la qualité et de la
+              lgbtreunion.com agit en tant qu’éditeur du site. lgbtreunion.com est responsable de la qualité et de la
               véracité du Contenu qu’il publie.
             </p>
             <p>
-              lgbtreunion.re ne pourra être tenu responsable des dommages directs et indirects causés au matériel de
-              l’utilisateur, lors de l’accès au site internet lgbtreunion.re, et résultant soit de l’utilisation d’un
+              lgbtreunion.com ne pourra être tenu responsable des dommages directs et indirects causés au matériel de
+              l’utilisateur, lors de l’accès au site internet lgbtreunion.com, et résultant soit de l’utilisation d’un
               matériel ne répondant pas aux spécifications indiquées dans la partie « Données techniques », soit de
               l’apparition d’un bug ou d’une incompatibilité.
             </p>
             <p>
-              lgbtreunion.re ne pourra également être tenu responsable des dommages indirects (tels par exemple qu’une
-              perte de marché ou perte d’une chance) consécutifs à l’utilisation du site lgbtreunion.re.
+              lgbtreunion.com ne pourra également être tenu responsable des dommages indirects (tels par exemple qu’une
+              perte de marché ou perte d’une chance) consécutifs à l’utilisation du site lgbtreunion.com.
             </p>
           </section>
 
@@ -231,19 +231,19 @@ export default function Mentions() {
             <p>
               Pour les Données Personnelles collectées dans le cadre de la création du compte personnel de l’Utilisateur
               et de sa navigation sur le Site, le responsable du traitement des Données Personnelles est : Pilon Réunion.
-              lgbtreunion.re est représenté par Pilon Réunion, son représentant légal
+              lgbtreunion.com est représenté par Pilon Réunion, son représentant légal
             </p>
             <p>
-              En tant que responsable du traitement des données qu’il collecte, lgbtreunion.re s’engage à respecter le
+              En tant que responsable du traitement des données qu’il collecte, lgbtreunion.com s’engage à respecter le
               cadre des dispositions légales en vigueur. Il lui appartient notamment au Client d’établir les finalités de
               ses traitements de données, de fournir à ses prospects et clients, à partir de la collecte de leurs
               consentements, une information complète sur le traitement de leurs données personnelles et de maintenir un
-              registre des traitements conforme à la réalité. Chaque fois que lgbtreunion.re traite des Données
-              Personnelles, lgbtreunion.re prend toutes les mesures raisonnables pour s’assurer de l’exactitude et de la
-              pertinence des Données Personnelles au regard des finalités pour lesquelles lgbtreunion.re les traite.
+              registre des traitements conforme à la réalité. Chaque fois que lgbtreunion.com traite des Données
+              Personnelles, lgbtreunion.com prend toutes les mesures raisonnables pour s’assurer de l’exactitude et de la
+              pertinence des Données Personnelles au regard des finalités pour lesquelles lgbtreunion.com les traite.
             </p>
             <h3>Finalité des données collectées</h3>
-            <p>lgbtreunion.re est susceptible de traiter tout ou partie des données :</p>
+            <p>lgbtreunion.com est susceptible de traiter tout ou partie des données :</p>
             <ul>
               <li>
                 pour permettre la navigation sur le Site et la gestion et la traçabilité des prestations et services
@@ -255,16 +255,16 @@ export default function Mentions() {
                 pour la navigation, l’adresse IP, le mot de passe (hashé)
               </li>
               <li>pour améliorer la navigation sur le Site : données de connexion et d’utilisation</li>
-              <li>pour mener des enquêtes de satisfaction facultatives sur lgbtreunion.re : adresse email</li>
+              <li>pour mener des enquêtes de satisfaction facultatives sur lgbtreunion.com : adresse email</li>
               <li>pour mener des campagnes de communication (sms, mail) : numéro de téléphone, adresse email</li>
             </ul>
             <p>
-              lgbtreunion.re ne commercialise pas vos données personnelles qui sont donc uniquement utilisées par
+              lgbtreunion.com ne commercialise pas vos données personnelles qui sont donc uniquement utilisées par
               nécessité ou à des fins statistiques et d’analyses.
             </p>
             <h3>Droit d’accès, de rectification et d’opposition</h3>
             <p>
-              Conformément à la réglementation européenne en vigueur, les Utilisateurs de lgbtreunion.re disposent des
+              Conformément à la réglementation européenne en vigueur, les Utilisateurs de lgbtreunion.com disposent des
               droits suivants :
             </p>
             <ul>
@@ -285,57 +285,57 @@ export default function Mentions() {
                 traitements automatisés fondés sur leur consentement ou sur un contrat (article 20 RGPD)
               </li>
               <li>
-                droit de définir le sort des données des Utilisateurs après leur mort et de choisir à qui lgbtreunion.re
+                droit de définir le sort des données des Utilisateurs après leur mort et de choisir à qui lgbtreunion.com
                 devra communiquer (ou non) ses données à un tiers qu’il aura préalablement désigné
               </li>
             </ul>
             <p>
-              Dès que lgbtreunion.re a connaissance du décès d’un Utilisateur et à défaut d’instructions de sa part,
-              lgbtreunion.re s’engage à détruire ses données, sauf si leur conservation s’avère nécessaire à des fins
+              Dès que lgbtreunion.com a connaissance du décès d’un Utilisateur et à défaut d’instructions de sa part,
+              lgbtreunion.com s’engage à détruire ses données, sauf si leur conservation s’avère nécessaire à des fins
               probatoires ou pour répondre à une obligation légale.
             </p>
             <p>
-              Si l’Utilisateur souhaite savoir comment lgbtreunion.re utilise ses Données Personnelles, demander à les
-              rectifier ou s’oppose à leur traitement, l’Utilisateur peut contacter lgbtreunion.re par écrit à l’adresse
+              Si l’Utilisateur souhaite savoir comment lgbtreunion.com utilise ses Données Personnelles, demander à les
+              rectifier ou s’oppose à leur traitement, l’Utilisateur peut contacter lgbtreunion.com par écrit à l’adresse
               suivante :
             </p>
             <p>Pilon Réunion, 11 allée des Jaspes, 97400 Saint-Denis</p>
             <p>
-              Dans ce cas, l’Utilisateur doit indiquer les Données Personnelles qu’il souhaiterait que lgbtreunion.re
+              Dans ce cas, l’Utilisateur doit indiquer les Données Personnelles qu’il souhaiterait que lgbtreunion.com
               corrige, mette à jour ou supprime, en s’identifiant précisément avec une copie d’une pièce d’identité (carte
               d’identité ou passeport).
             </p>
             <p>
               Les demandes de suppression de Données Personnelles seront soumises aux obligations qui sont imposées à
-              lgbtreunion.re par la loi, notamment en matière de conservation ou d’archivage des documents. Enfin, les
-              Utilisateurs de lgbtreunion.re peuvent déposer une réclamation auprès des autorités de contrôle, et
+              lgbtreunion.com par la loi, notamment en matière de conservation ou d’archivage des documents. Enfin, les
+              Utilisateurs de lgbtreunion.com peuvent déposer une réclamation auprès des autorités de contrôle, et
               notamment de la CNIL (<a href="https://www.cnil.fr/fr/plaintes" target="_blank"
               rel="noreferrer">cnil.fr/fr/plaintes</a>).
             </p>
             <h3>Non-communication des données personnelles</h3>
             <p>
-              lgbtreunion.re s’interdit de traiter, héberger ou transférer les Informations collectées sur ses Clients
+              lgbtreunion.com s’interdit de traiter, héberger ou transférer les Informations collectées sur ses Clients
               vers un pays situé en dehors de l’Union européenne ou reconnu comme « non adéquat » par la Commission
-              européenne sans en informer préalablement le client. Pour autant, lgbtreunion.re reste libre du choix de ses
+              européenne sans en informer préalablement le client. Pour autant, lgbtreunion.com reste libre du choix de ses
               sous-traitants techniques et commerciaux à la condition qu’ils présentent les garanties suffisantes au
               regard des exigences du Règlement Général sur la Protection des Données (RGPD : n° 2016-679).
             </p>
             <p>
-              lgbtreunion.re s’engage à prendre toutes les précautions nécessaires afin de préserver la sécurité des
+              lgbtreunion.com s’engage à prendre toutes les précautions nécessaires afin de préserver la sécurité des
               Informations et notamment qu’elles ne soient pas communiquées à des personnes non autorisées. Cependant, si
               un incident impactant l’intégrité ou la confidentialité des Informations du Client est portée à la
-              connaissance de lgbtreunion.re, celle-ci devra dans les meilleurs délais informer le Client et lui
-              communiquer les mesures de corrections prises. Par ailleurs lgbtreunion.re ne collecte aucune « données
+              connaissance de lgbtreunion.com, celle-ci devra dans les meilleurs délais informer le Client et lui
+              communiquer les mesures de corrections prises. Par ailleurs lgbtreunion.com ne collecte aucune « données
               sensibles ».
             </p>
             <p>
-              Les Données Personnelles de l’Utilisateur peuvent être traitées par des filiales de lgbtreunion.re et des
+              Les Données Personnelles de l’Utilisateur peuvent être traitées par des filiales de lgbtreunion.com et des
               sous-traitants (prestataires de services), exclusivement afin de réaliser les finalités de la présente
               politique.
             </p>
             <p>
               Dans la limite de leurs attributions respectives et pour les finalités rappelées ci-dessus, les principales
-              personnes susceptibles d’avoir accès aux données des Utilisateurs de lgbtreunion.re sont principalement les
+              personnes susceptibles d’avoir accès aux données des Utilisateurs de lgbtreunion.com sont principalement les
               agents de notre service client.
             </p>
           </section>
@@ -353,20 +353,20 @@ export default function Mentions() {
               réglementaires en matière de reporting.
             </p>
             <p>
-              Aucune information personnelle de l’utilisateur du site lgbtreunion.re n’est publiée à l’insu de
+              Aucune information personnelle de l’utilisateur du site lgbtreunion.com n’est publiée à l’insu de
               l’utilisateur, échangée, transférée, cédée ou vendue sur un support quelconque à des tiers. Seule
-              l’hypothèse du rachat de lgbtreunion.re et de ses droits permettrait la transmission des dites informations
+              l’hypothèse du rachat de lgbtreunion.com et de ses droits permettrait la transmission des dites informations
               à l’éventuel acquéreur qui serait à son tour tenu de la même obligation de conservation et de modification
-              des données vis à vis de l’utilisateur du site lgbtreunion.re.
+              des données vis à vis de l’utilisateur du site lgbtreunion.com.
             </p>
             <h3>Sécurité</h3>
             <p>
               Pour assurer la sécurité et la confidentialité des Données Personnelles et des Données Personnelles de
-              Santé, lgbtreunion.re utilise des réseaux protégés par des dispositifs standards tels que par pare-feu, la
+              Santé, lgbtreunion.com utilise des réseaux protégés par des dispositifs standards tels que par pare-feu, la
               pseudonymisation, l’encryption et mot de passe.
             </p>
             <p>
-              Lors du traitement des Données Personnelles, lgbtreunion.re prend toutes les mesures raisonnables visant à
+              Lors du traitement des Données Personnelles, lgbtreunion.com prend toutes les mesures raisonnables visant à
               les protéger contre toute perte, utilisation détournée, accès non autorisé, divulgation, altération ou
               destruction.
             </p>
@@ -375,8 +375,8 @@ export default function Mentions() {
           <section id="liens-cookies-et-balises">
             <h2>Liens hypertextes, cookies et balises (« tags ») internet</h2>
             <p>
-              Le site lgbtreunion.re contient un certain nombre de liens hypertextes vers d’autres sites, mis en place
-              avec l’autorisation de lgbtreunion.re. Cependant, lgbtreunion.re n’a pas la possibilité de vérifier le
+              Le site lgbtreunion.com contient un certain nombre de liens hypertextes vers d’autres sites, mis en place
+              avec l’autorisation de lgbtreunion.com. Cependant, lgbtreunion.com n’a pas la possibilité de vérifier le
               contenu des sites ainsi visités, et n’assumera en conséquence aucune responsabilité de ce fait.
             </p>
             <p>
@@ -394,8 +394,8 @@ export default function Mentions() {
               ne risquent en aucun cas d’endommager le terminal de l’Utilisateur.
             </p>
             <p>
-              lgbtreunion.re est susceptible de traiter les informations de l’Utilisateur concernant sa visite du Site,
-              telles que les pages consultées, les recherches effectuées. Ces informations permettent à lgbtreunion.re
+              lgbtreunion.com est susceptible de traiter les informations de l’Utilisateur concernant sa visite du Site,
+              telles que les pages consultées, les recherches effectuées. Ces informations permettent à lgbtreunion.com
               d’améliorer le contenu du Site, de la navigation de l’Utilisateur.
             </p>
             <p>
@@ -404,22 +404,22 @@ export default function Mentions() {
               manière à ce que des Cookies soient enregistrés dans le terminal ou, au contraire, qu’ils soient rejetés,
               soit systématiquement, soit selon leur émetteur. L’Utilisateur peut également configurer son logiciel de
               navigation de manière à ce que l’acceptation ou le refus des Cookies lui soient proposés ponctuellement,
-              avant qu’un Cookie soit susceptible d’être enregistré dans son terminal. lgbtreunion.re informe
+              avant qu’un Cookie soit susceptible d’être enregistré dans son terminal. lgbtreunion.com informe
               l’Utilisateur que, dans ce cas, il se peut que les fonctionnalités de son logiciel de navigation ne soient
               pas toutes disponibles.
             </p>
             <p>
               Si l’Utilisateur refuse l’enregistrement de Cookies dans son terminal ou son navigateur, ou si l’Utilisateur
               supprime ceux qui y sont enregistrés, l’Utilisateur est informé que sa navigation et son expérience sur le
-              Site peuvent être limitées. Cela pourrait également être le cas lorsque lgbtreunion.re ou l’un de ses
+              Site peuvent être limitées. Cela pourrait également être le cas lorsque lgbtreunion.com ou l’un de ses
               prestataires ne peut pas reconnaître, à des fins de compatibilité technique, le type de navigateur utilisé
               par le terminal, les paramètres de langue et d’affichage ou le pays depuis lequel le terminal semble
               connecté à Internet.
             </p>
             <p>
-              Le cas échéant, lgbtreunion.re décline toute responsabilité pour les conséquences liées au fonctionnement
-              dégradé du Site et des services éventuellement proposés par lgbtreunion.re, résultant (i) du refus de
-              Cookies par l’Utilisateur (ii) de l’impossibilité pour lgbtreunion.re d’enregistrer ou de consulter les
+              Le cas échéant, lgbtreunion.com décline toute responsabilité pour les conséquences liées au fonctionnement
+              dégradé du Site et des services éventuellement proposés par lgbtreunion.com, résultant (i) du refus de
+              Cookies par l’Utilisateur (ii) de l’impossibilité pour lgbtreunion.com d’enregistrer ou de consulter les
               Cookies nécessaires à leur fonctionnement du fait du choix de l’Utilisateur. Pour la gestion des Cookies et
               des choix de l’Utilisateur, la configuration de chaque navigateur est différente. Elle est décrite dans le
               menu d’aide du navigateur, qui permettra de savoir de quelle manière l’Utilisateur peut modifier ses
@@ -427,24 +427,24 @@ export default function Mentions() {
             </p>
             <p>
               À tout moment, l’Utilisateur peut faire le choix d’exprimer et de modifier ses souhaits en matière de
-              Cookies. lgbtreunion.re pourra en outre faire appel aux services de prestataires externes pour l’aider à
+              Cookies. lgbtreunion.com pourra en outre faire appel aux services de prestataires externes pour l’aider à
               recueillir et traiter les informations décrites dans cette section.
             </p>
             <p>
               Enfin, en cliquant sur les icônes dédiées aux réseaux sociaux Twitter, Facebook, Linkedin et Google Plus
-              figurant sur le Site de lgbtreunion.re ou dans son application mobile et si l’Utilisateur a accepté le dépôt
-              de cookies en poursuivant sa navigation sur le Site Internet ou l’application mobile de lgbtreunion.re,
+              figurant sur le Site de lgbtreunion.com ou dans son application mobile et si l’Utilisateur a accepté le dépôt
+              de cookies en poursuivant sa navigation sur le Site Internet ou l’application mobile de lgbtreunion.com,
               Twitter, Facebook, Linkedin et Google Plus peuvent également déposer des cookies sur vos terminaux
               (ordinateur, tablette, téléphone portable).
             </p>
             <p>
               Ces types de cookies ne sont déposés sur vos terminaux qu’à condition que vous y consentiez, en continuant
-              votre navigation sur le Site Internet ou l’application mobile de lgbtreunion.re. À tout moment,
-              l’Utilisateur peut néanmoins revenir sur son consentement à ce que lgbtreunion.re dépose ce type de cookies.
+              votre navigation sur le Site Internet ou l’application mobile de lgbtreunion.com. À tout moment,
+              l’Utilisateur peut néanmoins revenir sur son consentement à ce que lgbtreunion.com dépose ce type de cookies.
             </p>
             <h3>Balises (« tags ») internet</h3>
             <p>
-              lgbtreunion.re peut employer occasionnellement des balises Internet (également appelées « tags », ou balises
+              lgbtreunion.com peut employer occasionnellement des balises Internet (également appelées « tags », ou balises
               d’action, GIF à un pixel, GIF transparents, GIF invisibles et GIF un à un) et les déployer par
               l’intermédiaire d’un partenaire spécialiste d’analyses Web susceptible de se trouver (et donc de stocker les
               informations correspondantes, y compris l’adresse IP de l’Utilisateur) dans un pays étranger.
@@ -454,21 +454,21 @@ export default function Mentions() {
               Site, et sur les différentes pages de celui-ci.
             </p>
             <p>
-              Cette technologie permet à lgbtreunion.re d’évaluer les réponses des visiteurs face au Site et l’efficacité
+              Cette technologie permet à lgbtreunion.com d’évaluer les réponses des visiteurs face au Site et l’efficacité
               de ses actions (par exemple, le nombre de fois où une page est ouverte et les informations consultées),
               ainsi que l’utilisation de ce Site par l’Utilisateur.
             </p>
             <p>
               Le prestataire externe pourra éventuellement recueillir des informations sur les visiteurs du Site et
               d’autres sites Internet grâce à ces balises, constituer des rapports sur l’activité du Site à l’attention de
-              lgbtreunion.re, et fournir d’autres services relatifs à l’utilisation de celui-ci et d’Internet.
+              lgbtreunion.com, et fournir d’autres services relatifs à l’utilisation de celui-ci et d’Internet.
             </p>
           </section>
 
           <section id="droit-applicable">
             <h2>Droit applicable et attribution de juridiction</h2>
             <p>
-              Tout litige en relation avec l’utilisation du site lgbtreunion.re est soumis au droit français. En dehors
+              Tout litige en relation avec l’utilisation du site lgbtreunion.com est soumis au droit français. En dehors
               des cas où la loi ne le permet pas, il est fait attribution exclusive de juridiction aux tribunaux
               compétents de La Réunion.
             </p>

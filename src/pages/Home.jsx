@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { BESOINS, depuisCode, image, lien, parImportance, publiee, simple, typo, useAnnuaire, useFeuille } from "./Associations";
 import { format, lieuAffiche, quand, trier, useAgenda } from "./Evenements";
 import { Reponse, useQuestions } from "./Faq";
+import { PAGES } from "../seo";
 import slide1 from "../assets/images/slide1.jpg";
 import slide2 from "../assets/images/slide2.jpeg";
 import slide3 from "../assets/images/slide3.jpg";
@@ -97,7 +97,7 @@ function Affiche({ a }) {
   return a.lien.startsWith("/") ? <Link to={a.lien}>{contenu}</Link> : <a href={a.lien} target="_blank" rel="noreferrer">{contenu}</a>;
 }
 
-export default function Home({ helmet }) {
+export default function Home() {
   const [actif, setActif] = useState(0);
   const [besoin, setBesoin] = useState("");
   const { associations } = useAnnuaire();
@@ -108,6 +108,7 @@ export default function Home({ helmet }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = PAGES[0].titre;
   }, []);
 
   useEffect(() => {
@@ -131,11 +132,6 @@ export default function Home({ helmet }) {
 
   return (
     <main className="home">
-      <Helmet>
-        <title>{`${helmet.title} | Toutes les informations et actualités pour la communauté LGBT de La Réunion.`}</title>
-        <link rel="canonical" href={helmet.href} />
-        <meta name="description" content={helmet.description} />
-      </Helmet>
       <style>{css}</style>
 
       <div className="hero">
